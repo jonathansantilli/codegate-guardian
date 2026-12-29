@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
   // Emits a self-contained server bundle for the Docker runtime image.
   output: "standalone",
   cacheComponents: true,
+  // Next 16.4 asks for this to be stated once cacheComponents is on. `false`
+  // is what leaving it unset already means - prefetching as it was - and only
+  // silences the warning. Turning it on changes what links prefetch, which is
+  // a decision to take on its own, not as part of a dependency bump.
+  partialPrefetching: false,
   devIndicators: false,
   poweredByHeader: false,
   reactCompiler: true,
@@ -40,7 +45,6 @@ const nextConfig: NextConfig = {
   experimental: {
     prefetchInlining: true,
     cachedNavigations: true,
-    appNewScrollHandler: true,
     inlineCss: true,
     turbopackFileSystemCacheForDev: true,
   },
