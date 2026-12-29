@@ -6,7 +6,7 @@ name: Semantic PR Title
 # silently never ships.
 
 on:
-  pull_request_target:
+  pull_request:
     types:
       - opened
       - edited
