@@ -35,6 +35,13 @@ test.describe("Authentication Pages", () => {
 
   test("can navigate from register to login", async ({ page }) => {
     await page.goto("/register");
+    // The notice streams in after load and hides the claim form around it,
+    // which has a "Sign in" link of its own. Clicking before it arrives
+    // resolves to that link, and the click then waits on an element that has
+    // just been hidden until the test times out.
+    await expect(
+      page.getByRole("heading", { name: "This console has its operator" })
+    ).toBeVisible();
     await page.getByRole("link", { name: "Sign in" }).click();
     await expect(page).toHaveURL("/login");
   });
