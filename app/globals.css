@@ -42,6 +42,18 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/*
+ * Tailwind 4.3 replaced its default sans stack with an explicit list of
+ * platform fonts. The screens that set no family of their own - sign-in and
+ * claim - inherit this one, so it is held at the stack they have always
+ * rendered in: the system UI font, whatever the platform says that is.
+ */
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Segoe UI Symbol", "Noto Color Emoji";
+}
+
 :root {
   --radius: 0.625rem;
   --background: oklch(0.985 0 0);
@@ -321,7 +333,7 @@ textarea:focus-visible {
 }
 
 @layer base {
-  /* biome-ignore lint/style/noDescendingSpecificity: layered, so it never outranks the unlayered `.skeleton *` above whatever the specificity says; it sets scrollbar properties only */
+  /* Layered, so it never outranks the unlayered `.skeleton *` above whatever the specificity says; it sets scrollbar properties only. */
   * {
     scrollbar-width: thin;
     scrollbar-color: oklch(0 0 0 / 0.12) transparent;
