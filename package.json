@@ -52,7 +52,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
+    "@biomejs/biome": "2.6.8",
     "@playwright/test": "^1.65.1",
     "@semantic-release/changelog": "7.0.0",
     "@semantic-release/commit-analyzer": "13.0.1",
@@ -75,7 +75,7 @@
     "testcontainers": "^12.2.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "ultracite": "7.0.11"
+    "ultracite": "8.3.2"
   },
   "packageManager": "pnpm@10.32.1",
   "pnpm": {

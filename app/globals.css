@@ -381,6 +381,6 @@ textarea:focus-visible {
  * nothing has to hydrate for the right screen to show.
  */
 .claim-screen:has([data-claimed])
-:is(h1, p, form > *):not([data-claimed], [data-claimed] *) {
+  :is(h1, p, form > *):not([data-claimed], [data-claimed] *) {
   display: none;
 }
