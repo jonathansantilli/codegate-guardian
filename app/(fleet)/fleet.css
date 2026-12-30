@@ -782,7 +782,7 @@
 /* Bare buttons lose the UA chrome; a button already carrying a design class
  * keeps the border, ground and padding that class gives it. */
 .gd
-button:not(.btn):not(.chip):not(.tog):not(.badge):not(.icon-btn):not(.input) {
+  button:not(.btn):not(.chip):not(.tog):not(.badge):not(.icon-btn):not(.input) {
   background: none;
   border: 0;
   padding: 0;
